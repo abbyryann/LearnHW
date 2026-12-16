@@ -4774,8 +4774,14 @@ code:not(pre code) {
 .pm-activity .pm-page-header { margin-top: 1.25rem; }
 .pm-activity .pm-page-header h1 { text-align: left; font-size: clamp(2rem, 3.2vw, 2.75rem); font-weight: 600; line-height: 1.15; color: var(--hw-black); margin: 0 0 .6rem; }
 .pm-activity .pm-page-header p { font-size: 1.1rem; }
+.pm-activity .pm-phase-banner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1rem 1.25rem; margin-top: 1.5rem; background: var(--hw-secondary-khaki-20); }
+.pm-activity .pm-phase-banner h2 { margin: 0 0 .2rem; font-size: 1.3rem; line-height: 1.3; font-weight: 600; color: var(--hw-black); }
+.pm-activity .pm-phase-banner p { font-size: 1rem; }
+.pm-activity .pm-phase-banner .pm-text-button { flex-shrink: 0; align-self: center; }
 .pm-activity .pm-progress { display: flex; list-style: none; padding: 0; margin: 2rem 0 0; border-bottom: 1px solid var(--hw-border); gap: 2rem; }
-.pm-activity .pm-progress li { padding: 0 0 .85rem; font-size: .95rem; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.pm-activity .pm-progress li { font-size: .95rem; margin-bottom: -1px; }
+.pm-activity .pm-progress button { display: block; height: 100%; padding: .5rem 0 .85rem; border: 0; border-bottom: 2px solid transparent; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pm-activity .pm-progress button:hover { color: var(--hw-red); border-bottom-color: var(--hw-red); }
 .pm-activity .pm-progress [aria-current="step"] { color: var(--hw-red); font-weight: 600; border-bottom-color: var(--hw-red); }
 .pm-activity .pm-shell { grid-template-columns: minmax(250px, .85fr) minmax(0, 1.6fr); grid-template-areas: "controls main"; gap: 3rem; margin-top: 2.5rem; }
 .pm-activity .pm-stack { display: flex; flex-direction: column; gap: 1.15rem; }
@@ -4899,6 +4905,8 @@ code:not(pre code) {
 }
 @media (max-width: 720px) {
   .pm-activity .pm-container { padding: 1rem .75rem 2rem; }
+  .pm-activity .pm-phase-banner { align-items: flex-start; flex-direction: column; gap: .5rem; }
+  .pm-activity .pm-phase-banner .pm-text-button { align-self: flex-start; }
   .pm-activity .pm-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "main"; gap: 2rem; margin-top: 1.5rem; }
   .pm-activity .pm-progress { gap: .6rem; justify-content: space-between; margin-top: 1.5rem; }
   .pm-activity .pm-progress li { font-size: .75rem; }

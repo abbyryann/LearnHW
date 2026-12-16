@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Payoff Matrices · Four lesson mockups</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --red:#da0016; --ink:#222; --muted:#4d4d4d; --line:#d9d9d2; --soft:#f2f3eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f5f5f2; color:var(--ink); font:18px/1.45 'Source Sans Pro',Arial,sans-serif; }
+    button,a { font:inherit; }
+    button { cursor:pointer; border-radius:0; }
+    button:focus-visible,a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+    .gallery { max-width:1160px; margin:auto; padding:38px 28px; }
+    .gallery h1 { font-size:36px; margin:0 0 10px; }
+    .gallery p { max-width:75ch; margin:0 0 18px; color:var(--muted); }
+    .gallery nav { display:flex; gap:12px; flex-wrap:wrap; }
+    .gallery a { color:var(--ink); text-underline-offset:4px; }
+    .concept { max-width:1160px; margin:0 auto 48px; scroll-margin-top:20px; }
+    .concept-title { display:flex; align-items:baseline; gap:16px; padding:20px 28px; }
+    .concept-title h2 { font-size:26px; margin:0; }
+    .concept-title p { margin:0; color:var(--muted); font-size:16px; }
+    .screen { background:white; padding:26px 36px 32px; border:1px solid var(--line); min-height:640px; }
+    .brand { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:16px; margin-bottom:22px; font-size:16px; color:var(--muted); }
+    .brand strong { font-weight:700; color:var(--red); font-size:22px; }
+    .page-title { font-size:36px; line-height:1.15; margin:0 0 8px; font-weight:600; }
+    .intro { color:var(--muted); margin:0 0 22px; }
+    .phase-strip { display:flex; justify-content:space-between; align-items:center; gap:24px; background:var(--soft); padding:16px 20px; margin:22px 0; }
+    .phase-strip strong { display:block; font-size:21px; font-weight:600; }
+    .phase-strip p { margin:3px 0 0; color:var(--muted); font-size:16px; }
+    .text-button { border:0; background:none; text-decoration:underline; text-underline-offset:4px; color:var(--muted); padding:7px 0; white-space:normal; }
+    .tabs { display:flex; border-bottom:1px solid var(--line); gap:24px; margin-bottom:25px; }
+    .tabs button { color:var(--muted); background:none; padding:10px 0; border:0; border-bottom:2px solid transparent; text-align:left; }
+    .tabs button[aria-current="step"],.tabs button[aria-pressed="true"] { color:var(--red); border-bottom-color:var(--red); font-weight:600; }
+    .workspace { display:grid; grid-template-columns:minmax(240px,.85fr) minmax(0,1.4fr); gap:40px; align-items:start; }
+    .instructions h3 { font-size:26px; line-height:1.2; font-weight:600; margin:0 0 12px; }
+    .instructions p { margin:0 0 18px; color:var(--muted); }
+    .step-label { font-size:15px; color:var(--muted); margin:0 0 12px; }
+    .primary { background:var(--red); color:white; border:1px solid var(--red); padding:10px 22px; font-weight:600; min-height:44px; }
+    .outline { background:white; color:var(--ink); border:1px solid var(--line); padding:10px 22px; min-height:44px; }
+    .actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; }
+    .matrix-area p { color:var(--muted); font-size:16px; margin:0 0 14px; }
+    .matrix { border-collapse:collapse; width:100%; table-layout:fixed; }
+    .matrix th { font-size:16px; font-weight:600; padding:9px 4px; }
+    .matrix .axis { width:32px; }
+    .matrix .plan { width:88px; }
+    .matrix td { border:1px solid var(--line); padding:16px; text-align:center; }
+    .matrix td span { display:block; font-size:24px; padding:2px; }
+    .matrix .example { outline:2px solid var(--red); outline-offset:-2px; background:#fff8f9; }
+    .matrix .example small { display:block; font-size:13px; color:var(--red); }
+    .matrix-note { margin-top:14px !important; font-size:15px !important; }
+    .rail-layout { display:grid; grid-template-columns:230px minmax(0,1fr); gap:32px; }
+    .rail { border-right:1px solid var(--line); padding-right:24px; }
+    .rail h3 { font-size:20px; margin:0 0 5px; }
+    .rail p { font-size:15px; color:var(--muted); margin:0 0 12px; }
+    .rail button { display:block; width:100%; padding:10px 12px; text-align:left; border:1px solid transparent; background:white; font-size:16px; }
+    .rail button[aria-current="step"] { border-color:var(--red); color:var(--red); background:#fff8f9; }
+    .rail .practice-link { margin-top:24px; padding-top:20px; border-top:1px solid var(--line); }
+    .rail-layout .workspace { gap:24px; grid-template-columns:minmax(170px,.7fr) minmax(0,1.3fr); }
+    .rail-layout .matrix td { padding:15px 6px; }
+    .rail-layout .matrix .plan { width:70px; }
+    .route-choice { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:26px 0; }
+    .route-choice button { text-align:left; background:white; padding:22px; border:1px solid var(--line); color:var(--ink); }
+    .route-choice button[aria-pressed="true"] { border:2px solid var(--red); padding:21px; }
+    .route-choice strong { display:block; font-size:25px; font-weight:600; }
+    .route-choice p { font-size:17px; margin:8px 0 18px; color:var(--muted); }
+    .route-choice .link-label { color:var(--red); font-weight:600; font-size:17px; }
+    .mode-switch { display:flex; gap:0; margin:22px 0 18px; }
+    .mode-switch button { background:white; border:1px solid var(--line); padding:12px 24px; color:var(--ink); }
+    .mode-switch button[aria-pressed="true"] { background:var(--red); color:white; border-color:var(--red); }
+    .mode-switch button+button { border-left:0; }
+    .mode-note { margin:0 0 22px; font-size:17px; color:var(--muted); }
+    .lesson-end { display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--line); margin-top:24px; padding-top:20px; }
+    .lesson-end p { margin:0; color:var(--muted); font-size:16px; }
+    .status { font-size:16px; color:var(--muted); margin-top:16px; min-height:24px; }
+    .isolated .gallery,.isolated .concept-title { display:none; }
+    .isolated .concept { margin:0; max-width:none; }
+    .isolated .screen { border:0; min-height:100vh; }
+    @media(max-width:720px) {
+      .screen { padding:22px 18px; }
+      .workspace,.rail-layout,.rail-layout .workspace { grid-template-columns:1fr; gap:24px; }
+      .rail { border-right:0; border-bottom:1px solid var(--line); padding:0 0 16px; }
+      .phase-strip,.lesson-end { align-items:start; flex-direction:column; gap:12px; }
+      .tabs { gap:14px; }
+      .tabs button { font-size:15px; }
+      .route-choice { grid-template-columns:1fr; gap:12px; }
+      .page-title { font-size:30px; }
+      .concept-title { display:block; }
+      .matrix td { padding:12px 6px; }
+      .matrix .plan { width:74px; }
+      .mode-switch button { flex:1; padding:10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="gallery">
+    <h1>Four ways to guide the lesson</h1>
+    <p>Design mockups for Payoff Matrices. Try the section buttons, Continue, and the switch to practice in each option. These previews show navigation and instructional copy; answers are not graded here.</p>
+    <p>Working assumptions: keep LearnHW’s existing style, let students skip ahead, and preserve progress when switching sections. The production lesson is unchanged by these previews.</p>
+    <nav aria-label="Mockup options"><a href="#a">A · Clear phase banner</a><a href="#b">B · Lesson outline</a><a href="#c">C · Choose your starting point</a><a href="#d">D · Learn / Try modes</a></nav>
+  </header>
+  <div id="mockups"></div>
+  <script>
+    const concepts = [
+      { id:'a', title:'A · Clear phase banner', note:'Keep the current layout; make the guided phase unmistakable.' },
+      { id:'b', title:'B · Lesson outline', note:'Group the three teaching sections under Walkthrough in a left-hand outline.' },
+      { id:'c', title:'C · Choose your starting point', note:'Explain the two paths before the student begins.' },
+      { id:'d', title:'D · Learn / Try modes', note:'Separate learning and independent practice with two explicit mode buttons.' }
+    ]
+    const labels = ['Read the matrix','Dominant strategies','Nash equilibrium','Practice']
+    const titles = ['Each box shows two profits','Compare A’s choices','Find a choice that works for both','Your turn: choose A’s strategy']
+    const copy = [
+      'A chooses a column. B chooses a row. In the outlined box, A picks Low Price and B picks High Price. A earns $10 million; B earns $3 million.',
+      'Hold B’s choice fixed and compare A’s profits across that row. Then check the other row. We’ll guide you through both comparisons.',
+      'Look for the box where neither firm can earn more by changing its choice alone. We’ll mark each firm’s best response as you go.',
+      'This matrix has new payoffs. Compare A’s profits across both rows, choose a column, and then check your answer. Help is available if you need it.'
+    ]
+    const state = Object.fromEntries(concepts.map(c => [c.id,{ section:0 }]))
+    const params = new URLSearchParams(location.search)
+    const isolated = params.get('view')
+    if(isolated) document.body.classList.add('isolated')
+    function button(id,section,label,current) {
+      return `<button type="button" data-id="${id}" data-section="${section}" ${current===section?'aria-current="step"':''}>${label}</button>`
+    }
+    function tabs(id,section,practice=true) {
+      return `<nav class="tabs" aria-label="Lesson sections">${labels.slice(0,practice?4:3).map((label,i)=>button(id,i,label,section)).join('')}</nav>`
+    }
+    function phase(section) {
+      return section===3
+        ? '<strong>Try it yourself</strong><p>New matrix. Your choices. Check your answers when you’re ready.</p>'
+        : '<strong>Start with a guided walkthrough</strong><p>Follow the worked example first. Then try a new matrix yourself.</p>'
+    }
+    function matrix(practice) {
+      const plans=practice?['Basic','Premium']:['High Price','Low Price']
+      const cells=practice?[[[6,7],[9,2]],[[4,5],[7,6]]]:[[[8,8],[10,3]],[[3,10],[5,5]]]
+      return `<div class="matrix-area"><p>Firm A chooses across the top; Firm B chooses down the left. A’s profit is above B’s. Profits are in millions of dollars.</p>
+        <table class="matrix"><caption style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Payoff matrix with Firm B rows and Firm A columns</caption><colgroup><col class="axis"><col class="plan"><col><col></colgroup><thead><tr><td colspan="2" style="border:0"></td><th colspan="2" scope="colgroup">Firm A</th></tr><tr><td colspan="2" style="border:0"></td>${plans.map(p=>`<th scope="col">${p}</th>`).join('')}</tr></thead>
+        <tbody>${cells.map((row,r)=>`<tr>${r===0?'<th rowspan="2" scope="rowgroup">Firm B</th>':''}<th scope="row">${plans[r]}</th>${row.map((cell,c)=>`<td class="${!practice&&r===0&&c===1?'example':''}"><span>A: <b>${cell[0]}</b></span><span>B: <b>${cell[1]}</b></span>${!practice&&r===0&&c===1?'<small>Worked example</small>':''}</td>`).join('')}</tr>`).join('')}</tbody></table>
+        <p class="matrix-note">For A, compare across a row. For B, compare down a column.</p></div>`
+    }
+    function workspace(id,section) {
+      return `<div class="workspace"><section class="instructions"><p class="step-label">${section===3?'Independent practice · Question 1 of 3':`Guided walkthrough · ${section+1} of 3 sections`}</p><h3>${titles[section]}</h3><p>${copy[section]}</p>
+        ${section===3?`<div class="actions"><button class="outline" data-select="Basic" data-id="${id}">Basic</button><button class="outline" data-select="Premium" data-id="${id}">Premium</button><button class="outline" data-select="No dominant strategy" data-id="${id}">No dominant strategy</button></div><div class="actions" style="margin-top:18px"><button class="primary" data-check="${id}">Check answer</button><button class="text-button" data-help="${id}">Hint</button></div>`:`<button class="primary" data-id="${id}" data-section="${section+1}">${section===2?'Try it yourself':'Continue'}</button>`}
+        <div class="status" role="status" id="status-${id}"></div></section>${matrix(section===3)}</div>`
+    }
+    function render(c) {
+      const {id}=c, section=state[id].section
+      let content=''
+      if(id==='a') content=`<div class="phase-strip"><div>${phase(section)}</div>${section!==3?`<button class="text-button" data-id="${id}" data-section="3">Go straight to practice</button>`:''}</div>${tabs(id,section)}${workspace(id,section)}`
+      if(id==='b') content=`<div class="rail-layout"><aside class="rail"><h3>1. Guided walkthrough</h3><p>Work through an example with explanations.</p>${labels.slice(0,3).map((label,i)=>button(id,i,label,section)).join('')}<div class="practice-link"><h3>2. Try it yourself</h3><p>A new matrix to solve on your own.</p>${button(id,3,'Open practice',section)}</div></aside><div>${workspace(id,section)}<div class="lesson-end"><p>Follow Continue, or jump to any section in the outline.</p></div></div></div>`
+      if(id==='c') content=`<div class="route-choice"><button data-id="${id}" data-section="0" aria-pressed="${section!==3}"><strong>Walk through an example</strong><p>New to payoff matrices? Start here. See how to read profits, compare strategies, and find an equilibrium.</p><span class="link-label">${section===3?'Return to walkthrough':'Recommended first'}</span></button><button data-id="${id}" data-section="3" aria-pressed="${section===3}"><strong>Try it yourself</strong><p>Ready to apply it? Solve a different matrix. Choose your answers first; ask for help whenever you need it.</p><span class="link-label">${section===3?'You’re in practice':'Go to independent practice'}</span></button></div>${section!==3?tabs(id,section,false):''}${workspace(id,section)}`
+      if(id==='d') content=`<div class="mode-switch" aria-label="Lesson mode"><button data-id="${id}" data-section="${state[id].learnSection||0}" aria-pressed="${section!==3}">Learn with a walkthrough</button><button data-id="${id}" data-section="3" aria-pressed="${section===3}">Try it yourself</button></div><p class="mode-note">${section===3?'Practice mode: solve a new matrix, then check your choices. You can return to the walkthrough anytime.':'Walkthrough mode: the explanations and highlights guide you. Switch to Try it yourself when you’re ready.'}</p>${section!==3?tabs(id,section,false):''}${workspace(id,section)}`
+      return `<article class="concept" id="${id}"><div class="concept-title"><h2>${c.title}</h2><p>${c.note}</p></div><div class="screen"><div class="brand"><strong>LearnHW</strong><span>Economics / Game theory</span></div><h2 class="page-title">Payoff Matrices</h2><p class="intro">Learn to read a matrix, compare strategies, and find a Nash equilibrium.</p>${content}</div></article>`
+    }
+    function draw(){ document.getElementById('mockups').innerHTML=concepts.filter(c=>!isolated||c.id===isolated).map(render).join('') }
+    document.addEventListener('click',event=>{
+      const target=event.target.closest('button')
+      if(!target) return
+      if(target.dataset.section!==undefined){
+        const id=target.dataset.id, section=Number(target.dataset.section)
+        state[id].section=section
+        if(section!==3)state[id].learnSection=section
+        draw()
+        const heading=document.querySelector(`#${id} .instructions h3`)
+        heading.tabIndex=-1; heading.focus({preventScroll:true})
+      }
+      if(target.dataset.select){state[target.dataset.id].answer=target.dataset.select;document.getElementById(`status-${target.dataset.id}`).textContent=`Selected: ${target.dataset.select}.`}
+      if(target.dataset.check){const answer=state[target.dataset.check].answer;document.getElementById(`status-${target.dataset.check}`).textContent=answer?`Preview only: “${answer}” would be checked in the lesson.`:'Choose an answer first.'}
+      if(target.dataset.help)document.getElementById(`status-${target.dataset.help}`).textContent='Compare only A’s payoffs across each row. Does the same plan earn more in both rows?'
+    })
+    draw()
+  </script>
+</body>
+</html>

@@ -212,6 +212,21 @@ export default function PayoffMatrix() {
     resetQuestion()
   }
 
+  function goToSection(index: number) {
+    if (index === stage) return
+    // Leaving the demo prepares independent practice; actual practice keeps its progress.
+    if (demo) startPractice('practice')
+    setMode(index === 3 ? 'practice' : 'lesson')
+    if (index !== 3) {
+      setStep([0, 1, 5][index])
+      setLessonSelected([])
+      setLessonCorrect(false)
+    }
+    setFeedback('')
+    setReview(false)
+    moveFocus()
+  }
+
   function select(key: string) {
     setFeedback('')
     if (practice) {
@@ -297,14 +312,27 @@ export default function PayoffMatrix() {
         <h1>Payoff Matrices</h1>
         <p>A payoff matrix shows what each firm earns for every combination of choices. Each firm chooses independently, without knowing the other firm’s choice. A larger payoff is better for that firm.</p>
       </header>
-      <ol className="pm-progress" aria-label="Lesson progress">
+      <section className="pm-phase-banner" aria-label="Current lesson phase">
+        <div>
+          <h2>{!practice ? 'Start with a guided walkthrough' : demo ? 'Guided practice demo' : 'Try it yourself'}</h2>
+          <p>{!practice
+            ? 'Follow the worked example first. Then try a new matrix yourself.'
+            : demo
+              ? 'Try the controls with marked answers. Then solve a new matrix yourself.'
+              : 'New matrix. Your choices. Check your answers when you’re ready.'}</p>
+        </div>
+        {!practice && <button type="button" className="pm-text-button" onClick={() => goToSection(3)}>Go straight to practice</button>}
+        {practice && <button type="button" className="pm-text-button" onClick={() => goToSection(0)}>Return to walkthrough</button>}
+      </section>
+      <nav aria-label="Lesson sections"><ol className="pm-progress">
         {['Read the matrix', 'Dominant strategies', 'Nash equilibrium', 'Practice'].map((label, index) =>
-          <li key={label} aria-current={stage === index ? 'step' : undefined}>{label}</li>,
+          <li key={label}><button type="button" aria-current={stage === index ? 'step' : undefined}
+            onClick={() => goToSection(index)}>{label}</button></li>,
         )}
-      </ol>
+      </ol></nav>
       <WidgetShell className="pm-shell"
         controls={<section className="pm-controls pm-stack" aria-label="Lesson controls">
-          <p className="pm-step">{practice ? demo ? `Practice demo · ${Math.min(taskIndex + 1, 3)} of 3` : `Practice matrix ${roundIndex + 1} of ${practiceRounds.length}${complete ? '' : ` · Question ${taskIndex + 1} of 3`}` : `Worked example · ${step + 1} of ${lesson.length}`}</p>
+          <p className="pm-step">{practice ? demo ? `Practice demo · ${Math.min(taskIndex + 1, 3)} of 3` : `Practice matrix ${roundIndex + 1} of ${practiceRounds.length}${complete ? '' : ` · Question ${taskIndex + 1} of 3`}` : `Walkthrough · Step ${step + 1} of ${lesson.length}`}</p>
           <h2 tabIndex={-1} ref={heading}>{title}</h2>
           {!practice && <p>{lesson[step].text}</p>}
           {!practice && step === 0 && <>
@@ -354,14 +382,14 @@ export default function PayoffMatrix() {
             {review && <div className="pm-review">{lesson.slice(0, step).map(item => <p key={item.title}><strong>{item.title}.</strong> {item.text}</p>)}</div>}
           </>}
           {!practice && step === 6 && <>
-            <p>Next, try the practice controls with this familiar matrix before working independently.</p>
-            <button className="btn pm-primary" onClick={() => startPractice('demo')}>Watch practice demo</button>
-            <button className="pm-text-button" onClick={() => startPractice('practice')}>Try a new matrix</button>
+            <p><strong>Walkthrough complete.</strong> Now try a different matrix yourself. Choose both firms’ strategies and find the equilibrium, then check your answers.</p>
+            <button className="btn pm-primary" onClick={() => startPractice('practice')}>Try it yourself</button>
+            <button className="pm-text-button" onClick={() => startPractice('demo')}>Optional: show the practice controls</button>
           </>}
           {complete && <>
             {demo ? <>
               <p>In practice, choose a strategy header or select every equilibrium box, then check your answer. Your choices stay selected after checking. Hints and solutions are available one question at a time.</p>
-              <button className="btn pm-primary" onClick={() => startPractice('practice')}>Start practice</button>
+              <button className="btn pm-primary" onClick={() => startPractice('practice')}>Try it yourself</button>
             </> : roundIndex < practiceRounds.length - 1 ? <>
               {roundIndex === 0 && <p>Both firms do not need dominant strategies for an equilibrium to exist. Here, only A has a dominant strategy, but both play a best response at Premium / Premium.</p>}
               <p>The next matrix has different payoffs. Check the numbers again.</p>
