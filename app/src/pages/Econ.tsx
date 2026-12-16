@@ -8,6 +8,14 @@ export default function Econ() {
 
         <h2 className="h5 eyebrow" style={{ marginTop: '2rem' }}>Interactive Tools</h2>
         <div className="widgets-grid">
+          <Link className="widget-card" to="/econ/payoff-matrix">
+            <div className="title-row">
+              <h3>Payoff Matrices</h3>
+            </div>
+            <p>Learn to compare firms’ choices, find dominant strategies, and identify Nash equilibria with guided practice.</p>
+            <span className="button">Open</span>
+          </Link>
+
           <Link className="widget-card" to="/econ/imperfect-competitor">
             <div className="title-row">
               <h3>Imperfect Competitor</h3>

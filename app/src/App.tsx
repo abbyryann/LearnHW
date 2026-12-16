@@ -46,6 +46,7 @@ const ObjectsStaticVisualizer = lazy(() => import('./pages/ObjectsStaticVisualiz
 const FileSystemTreeExplorer = lazy(() => import('./widgets/code/file-system-tree/index.tsx'))
 const BinarySearchTreeExplorer = lazy(() => import('./widgets/code/binary-search-tree/index.tsx'))
 const Cryptography = lazy(() => import('./pages/overviews/Cryptography.tsx'))
+const PayoffMatrix = lazy(() => import('./widgets/econ/payoff-matrix/index.tsx'))
 
 function DeckLoading() {
   return (
@@ -171,6 +172,7 @@ export default function App() {
         <Route path="chem/overview" element={<Navigate to="/#subject-chem" replace />} />
         <Route path="chem/crystallization" element={<StaticEmbed title="Crystallization Explorer" src="/static/chem/crystallization/crystallization.html" />} />
         <Route path="econ" element={<Econ />} />
+        <Route path="econ/payoff-matrix" element={lazyRoute(<PayoffMatrix />)} />
         <Route path="econ/overview" element={<Navigate to="/#subject-econ" replace />} />
         <Route path="econ/imperfect-competitor" element={<StaticEmbed title="Imperfect Competitor" src="/static/econ/widgets/imperfect-competitor/imperfect-competitor.html" />} />
         <Route path="econ/production-cost" element={<StaticEmbed title="Production Cost" src="/static/econ/widgets/production-cost/production-cost.html" />} />
