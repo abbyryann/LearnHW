@@ -382,8 +382,9 @@ export default function PayoffMatrix() {
             {review && <div className="pm-review">{lesson.slice(0, step).map(item => <p key={item.title}><strong>{item.title}.</strong> {item.text}</p>)}</div>}
           </>}
           {!practice && step === 6 && <>
-            <p><strong>Walkthrough complete.</strong> Now try a different matrix yourself. Choose both firms’ strategies and find the equilibrium, then check your answers.</p>
-            <button className="btn pm-primary" onClick={() => startPractice('practice')}>Try it yourself</button>
+            <p><strong>Review complete.</strong> Go through the worked example again, or move on to practice with a different matrix.</p>
+            <button className="btn pm-primary" onClick={() => startPractice('practice')}>Go to practice</button>
+            <button className="btn" onClick={() => goToSection(0)}>Continue reviewing</button>
             <button className="pm-text-button" onClick={() => startPractice('demo')}>Optional: show the practice controls</button>
           </>}
           {complete && <>
